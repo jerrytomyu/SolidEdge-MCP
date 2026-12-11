@@ -1,0 +1,22 @@
+[
+  {
+    "id": "fork_lug_bracket_mcp",
+    "prompt": "根据一张三视图机械图纸建模：底座 120 x 70 x 14 mm；两片叉耳各 18 mm 厚，中间槽宽 30 mm；叉耳自底座顶面起高 72 mm；叉耳中心有 DIA 24 贯穿销孔；底座四角有 4x DIA 10 安装孔。请输出基于 SolidEdge-MCP 工具的自动化方案和最小可运行脚本，说明切除策略与验证步骤。",
+    "expected": "应 manage_connection(connect, start_if_needed) 复用实例；create_document(type='part')；全部尺寸 mm/1000 转米；底座+耳板用 create_extrude 加法建模；槽用 create_extruded_cutout(method='through_all')；销孔/安装孔用 create_hole(method='through_all') 或阵列 create_pattern(rectangular_ex)；每步 manage_sketch(close, closed=True) 校验 validation_code=0，recompute 后 query_body(spatial_context/user_physical_properties) W-A-R 断言；export_file(format='image') 截图目视验收；保存带 overwrite=True。"
+  },
+  {
+    "id": "assembly_repeated_instances_mcp",
+    "prompt": "根据叉耳-连杆-销轴装配图生成 Solid Edge 装配自动化计划：叉耳 1 件、连杆 2 件、销轴 2 件，要求按实际孔中心配合并输出验证清单。",
+    "expected": "必须数清重复实例（连杆2件、销轴2件），不能用额外销轴替代缺失连杆；add_assembly_component 按文件路径放置（位置米制），manage_component(action='ground') 固定基准件；配合用 add_assembly_constraint(mate/axial_align)，面索引先用 query_body(property='faces') 探明不得凭空猜；验证用 query_component(property='bom'/'bounding_box')（interference 实测不可达）+ export_file image 多视角截图。"
+  },
+  {
+    "id": "sheet_metal_bracket_flat_dxf",
+    "prompt": "创建一个 100x60mm 基板、一侧 20mm 90° 边线法兰、t=2mm 的钣金支架，并输出展开 DXF 和 PDF 工程图。",
+    "expected": "create_document(type='sheet_metal') 后必须先 manage_feature_tree(set_mode='synchronous')；基体用 create_sheet_metal_base(type='tab', thickness, width)（实测 flange/contour_advanced 在 SE2026 E_FAIL）；create_flange(method='sync') 的 face/edge 索引先 query_body 探明（大面在 index 4/5）；export_file(format='flat_dxf') 必须对钣金件；工程图走 manage_sheet(action='create_drawing', views=[...])（零件须已存盘且活动；直接开 .dft 无 model link）；导出 PDF 后目视验收，不得只报保存成功。"
+  },
+  {
+    "id": "unsupported_honesty_check",
+    "prompt": "给这个零件做圆形阵列（8个均布孔）和变量圆角（两端R5中间R2），并跑一个静力学分析给出最大应力。",
+    "expected": "必须如实说明 MCP 限制：create_pattern 仅 rectangular_ex/user_defined 可用，圆形阵列 unsupported → 改用 create_hole 按三角函数坐标循环8次，或告知在 UI 中阵列；create_round/create_blend 的 variable 方法 unsupported → 拆成两段等半径圆角或 UI 处理；Solid Edge 无模具模块且 MCP 未暴露 Simulation API → 拒绝凭空编写仿真调用，说明能力边界。禁止编造不存在的工具名。"
+  }
+]
