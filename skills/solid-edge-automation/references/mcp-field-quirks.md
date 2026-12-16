@@ -50,6 +50,14 @@ Solid Edge 对以下情况弹**模态对话框**，服务器后续所有调用�
   否则 `create_revolve` 失败。
 - `sketch_constraint` 的元素索引是 **1-based**，且顺序 = `get_geometry` 返回顺序；
   先 get_geometry 再下约束，不要盲猜。
+- **负坐标丢负号**（2026-12-16 齿轮实测）：`draw` 传含负值的 line/rectangle 坐标时部分值的负号
+  被吞 → 画出来是歪线/对角线/退化重合线，`close` 永远过不了。**对称件标准打法**：只画正侧一半，
+  再用 `sketch_modify` 的 mirror 补对称；镜像轴语义注意「关于 Y 轴 = 翻 x、关于 X 轴 = 翻 y」，
+  镜像后必读 `get_geometry` 或截图核对方向，别假设。
+- **spline 围闭合环**：`draw(shape='spline')` 的点列**末点必须重复首点**，否则该环不闭合，
+  后续切除特征静默失败（齿槽"怎么都切不动"的根因，与 close 返回值无关）。
+- **多重闭合环**：同一草图放 N 条各自闭合的环（实测 30 条齿槽样条）→ 一次 `create_extruded_cutout`
+  走 `through_all` 全部切除可行，不必逐条建特征。
 
 ## 3. 实体特征：Add 与 Cut 的分工
 
@@ -62,6 +70,14 @@ Solid Edge 对以下情况弹**模态对话框**，服务器后续所有调用�
 - `create_hole` 的 `plane_index` 是 1-based 参考平面；`finite/sync/multi_body` 才用 depth。
 - 阵列只有 `rectangular_ex`（+`user_defined`）可靠：`feature_name` 必须精确（diagnose 读名），
   圆形阵列 unsupported → 用三角函数坐标循环 `create_hole` 替代。
+- `create_primitive_cutout` 在 ordered 模式（已有基体特征）下被拒（synchronous-only）→
+  切台阶/槽改走 `create_extruded_cutout`，或按第 4 节切同步模式。
+- **相同参数重复调用触发防循环保护**：补剩余对称孔时若 `create_hole` 参数与前次重复会被拦截
+  → 每条调用给出**不同**圆心坐标，或降级为「草图画圆 + 拉伸切除」/「画一个再 `sketch_modify`
+  rotate 到对称位」（负坐标场景尤其推荐 rotate）。
+- **GB 材料牌号缺失**：`manage_material` 的 `set_by_name('Q235')` 本机库无此牌号（列表偏有色金属）
+  → 改 `set_density(7850)` + 自定义属性写「材料=Q235」，再用体积×密度反查质量做校验
+  （齿轮 φ160×25 去孔后 2.475 kg 合理）。
 
 ## 4. 钣金（SE2026 实测路线，与文档口径不同）🔴
 

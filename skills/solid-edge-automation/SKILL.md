@@ -80,6 +80,9 @@ Solid Edge **没有模具设计模块，MCP 未暴露 Simulation/Flow API**—�
 - **装配**：干涉检查 `query_component(property='interference')` 实测不可达（out 参数拿不到）
   → bounding_box 粗判 + 截图目视；`assembly_feature` 的 mirror/pattern E_ACCESSDENIED。
 - **视图**：命名视图只有 Iso/Top/Front/Right；Bottom/Back/Left 用对面视图 + rotate 180°。
+- **草图（对称件/多环）**：`draw` 负坐标会丢负号 → 只画正侧再 `sketch_modify` mirror/rotate 补对称；
+  spline 围环末点必须重复首点才闭合；同一草图多条闭合环可一次 `create_extruded_cutout` 全切。
+  详见 `references/mcp-field-quirks.md` §2/§3。
 
 ## References（窄读，勿整读）
 
