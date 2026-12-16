@@ -8,7 +8,8 @@ Solid Edge MCP 自动化示例 3: 工程图生成
   AddHorizontal/VerticalDimension → add_dimension_annotation(坐标吸附最近图元)
   SaveAs3(pdf)                    → export_file(format='pdf', overwrite=True)
 
-⚡ 2026-12-11 真机实测结论（Solid Edge 2026 / 天工CAD）:
+⚡ 2026-12-11 真机实测结论（天工 CAD 2025 环境，225.03；路径类结论在
+   Siemens Solid Edge 2026 上引用前请复验）:
   1. 正确路线: 零件已保存且为活动文档 → manage_sheet(create_drawing, views=[...])。
      它自动建 model link 并放置 Front/Top/Right/Isometric 四视图
   2. ⚠ open_document 直接打开 .dft(含 GB 模板)时文档无 model link,

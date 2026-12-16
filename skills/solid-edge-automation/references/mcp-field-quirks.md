@@ -1,8 +1,12 @@
-# Solid Edge MCP 实战坑位手册（SE2026/天工 真机实证）
+# Solid Edge MCP 实战坑位手册（天工 2025 期实测 + SE 2026 复核）
 
 > 对应 SolidWorks 版 `com-dualinterface-quirks.md` 的角色：**本文件全部结论来自
-> 2026-12-11 在 Solid Edge 2026（天工 CAD 2025 内核，225.03.00.165）+ SolidEdge-MCP
-> （fastmcp 4.2.8）上的真机流水线实测**，不是推测。
+> 2026-12-11 在天工 CAD 2025（225.03.00.165，曾以 `SolidEdge.Application` ProgID
+> 注册）+ SolidEdge-MCP（fastmcp 4.2.8）上的真机流水线实测**，不是推测。
+> **2026-12-16 环境变更**：已切换至西门子正版 Solid Edge 2026（226.00.11.04，
+> `C:\Program Files\Siemens\Solid Edge 2026`，GB 模板在 `Template\GB Metric\`）。
+> 协议层/字段层坑位依然适用；**路径类与环境判定类结论（如 .dft 无 model link、
+> GB 模板位置）需在 2026 复验后再引用**。
 > 排查思路与 SW 版一致：**返回值不可信，几何断言才可信**。
 
 ## 0. MCP 层与 COM 直连层的本质差异

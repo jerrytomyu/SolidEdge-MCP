@@ -5,7 +5,7 @@ Solid Edge MCP 自动化示例 4: 钣金件 + 展开图
 
 流程: sheet_metal 文档 → 切 synchronous 模式 → 草图 → 基体 tab → 边线法兰 sync → 展开 DXF
 
-⚡ 2026-12-11 真机实测结论（Solid Edge 2026 / 天工CAD）:
+⚡ 2026-12-11 真机实测结论（天工 CAD 2025 环境，225.03；SE 2026 引用前复验）:
   1. create_sheet_metal_base(type='flange'/'contour_advanced') 报 E_FAIL,
      只有 type='tab' 可靠 → 基体用 tab(thickness + width 必传)
   2. create_flange 的 ordered 路线(AddFlange*)在 SE2026 记录特征但不生成几何,

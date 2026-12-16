@@ -9,7 +9,7 @@ v1.1.0（2026-12-11）对齐源技能最新版的**分层结构**（SKILL.md 精
 
 | 新 skill | 源 skill | 主要变更 |
 |----------|----------|---------|
-| `solid-edge-automation/` | solidworks-automation v5.5.0 | SKILL.md 瘦身为铁律+工作流+域速览；`references/automation-manual.md`（119 工具全量参数表，脚本生成）、`mcp-field-quirks.md`（SE2026 实证）、`drawing-to-3d-lessons.md`、`assembly-debugging-lessons.md`、`examples/README.md`（verified 状态）；删除模具/Simulation/Flow |
+| `solid-edge-automation/` | solidworks-automation v5.5.0 | SKILL.md 瘦身为铁律+工作流+域速览；`references/automation-manual.md`（119 工具全量参数表，脚本生成）、`mcp-field-quirks.md`（天工 2025 实测 + SE 2026 复核）、`drawing-to-3d-lessons.md`、`assembly-debugging-lessons.md`、`examples/README.md`（verified 状态）；删除模具/Simulation/Flow |
 | `se-designer/` | sw-designer v2.7.0 | SKILL.md 瘦身为方法论索引；`references/design-manual.md` 16 章 MCP 化（含 v2.7.0 新增的连接件避坑、双重嵌套纠错环、斜面禁令、参数表封装章节）；删除冲压模具、模具国标、Simulation/Flow 速查 |
 
 ## 改编依据的事实（tools/list 实测导出 + SE2026 真机，2026-12-11）

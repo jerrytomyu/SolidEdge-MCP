@@ -1,6 +1,6 @@
 ---
 name: se-designer
-description: "用户需要 Solid Edge/天工CAD 参数化设计、建模策略、设计审查、装配/工程图规范或工艺可行性检查时调用本技能。需要写或跑 MCP 代码时切换到 solid-edge-automation。"
+description: "用户需要 Solid Edge 参数化设计、建模策略、设计审查、装配/工程图规范或工艺可行性检查时调用本技能。需要写或跑 MCP 代码时切换到 solid-edge-automation。"
 metadata:
   category: engineering-cad
   version: 1.1.0

@@ -1,8 +1,12 @@
 # SolidEdge-MCP 工具手册（119 工具全量 API 参考）
 
 > **本文件由脚本从 MCP server `tools/list` 的真实 schema 自动生成**（2026-12-11，
-> SolidEdge-MCP @ cow 仓库，fastmcp 4.2.8，Solid Edge 2026/天工环境），
+> SolidEdge-MCP @ cow 仓库，fastmcp 4.2.8，天工 CAD 2025 环境快照）。
 > 描述与参数逐字来自工具定义，**不含任何人工臆写**。
+> **2026-12-16 更新**：仓库 master 回退为上游 SE 2026 原路径（119 工具），并已在
+> 真机 Siemens Solid Edge 2026（226.00.11.04）逐项验证；下文
+> `create_ref_plane(midplane)` 与 `edit_feature_extent(thin_wall)` 两节已按
+> 2026 原生 API 重写，其余「type library 无 X」表述若与真机冲突请以真机为准。
 > 用法：先 `rg -n "关键词" references/automation-manual.md` 定位，再读对应小节；不要整读。
 
 ## 全局约定（务必先读）
@@ -1027,9 +1031,9 @@
 > 1-based (1=Top/XY, 2=Right/YZ, 3=Front/XZ, 4+ = user planes).
 > offset: parent_plane_index + distance + normal_side.
 > midplane: required plane1_index and plane2_index, both 1-based; the two
-> planes must be parallel and distinct (there is no RefPlanes.AddMidPlane in
-> the type library, so this computes the half spacing and places the plane
-> with AddParallelByDistance).
+> planes must be parallel and distinct. Runs RefPlanes.AddMidPlane(ParentPlane,
+> ParallelPlane, Pivot, PivotOrigin, Local, FlipNormal) natively — member
+> exists in the SE 2026 type library and verified on 226.00.11.04 runtime.
 > 'angle' (unsupported: RefPlanes.AddAngularByAngle needs a Pivot linear
 > element to rotate about) and 'three_points' (unsupported: AddBy3Points
 > builds the plane from keypoints of existing edges, not XYZ coordinates);
@@ -2029,12 +2033,14 @@
 > Get/set extent data on the named feature. Meters; angles in degrees.
 >
 > set_direction1/2: extent_type + distance (finite only) + extent_side.
-> get_thin_wall: reads the model-level Model.Thinwalls collection back
-> (thinwall_count + a list of {name, thickness, thickness_side}).
-> set_thin_wall: thickness + thickness_side via Model.Thinwalls.Add/Delete
-> (there is no feature.SetThinWallOptions in the type library); thin_wall
-> False removes existing thinwalls; add_end_caps / remove_inside_material are
-> accepted but not consumed. set_from_face: offset (reuses the face already on
+> get_thin_wall: feature.GetThinWallOptions — the five ByRef outputs come
+> back late-bound as (ThinWall, AddEndCaps, RemoveInsideMaterial, Thickness,
+> ThicknessSide); keys map 1:1 (verified live on SE 2026).
+> set_thin_wall: feature.SetThinWallOptions(thin_wall, add_end_caps,
+> remove_inside_material, thickness, thickness_side) — native in the 2026
+> type library; ThicknessSide values 1–5 all accepted by the runtime.
+> thin_wall False disables; add_end_caps / remove_inside_material are
+> consumed. set_from_face: offset (reuses the face already on
 > the feature; a feature with no from-face cannot be edited here).
 > set_body_array: 0-based body_indices + multi_body_cut.
 > set_to_face: offset_side + distance.

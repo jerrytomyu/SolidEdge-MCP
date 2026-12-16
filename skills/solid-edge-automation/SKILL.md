@@ -1,6 +1,6 @@
 ---
 name: solid-edge-automation
-description: "用户需要通过 SolidEdge-MCP（119 工具）驱动 Solid Edge/天工CAD 自动建模、装配、钣金、曲面、结构框架、工程图、参数化、批量导出时调用本技能。仅设计决策而无实现时用 se-designer。"
+description: "用户需要通过 SolidEdge-MCP（119 工具）驱动 Solid Edge 2026 自动建模、装配、钣金、曲面、结构框架、工程图、参数化、批量导出时调用本技能。仅设计决策而无实现时用 se-designer。"
 metadata:
   category: engineering-cad
   version: 1.1.0
