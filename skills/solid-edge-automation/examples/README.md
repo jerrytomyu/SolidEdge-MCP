@@ -1,6 +1,6 @@
 # Verified Examples — 全部真机跑通的 MCP 流水线
 
-来源：2026-12-11 天工 CAD 2025 + SolidEdge-MCP 实测；2026-12-16 起环境已切换为
+来源：2026-12-11 Solid Edge 2025 + SolidEdge-MCP 实测；2026-12-16 起环境已切换为
 西门子 Solid Edge 2026（226.00.11.04），流水线核心结论经抽验仍成立，路径类结论见
 `../references/mcp-field-quirks.md` 头部说明。
 四个示例**全部实际执行成功**并产出文件（非纸面代码），实测中踩到的坑已回写进

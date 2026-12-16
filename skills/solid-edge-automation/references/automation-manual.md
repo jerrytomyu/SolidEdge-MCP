@@ -1,7 +1,7 @@
 # SolidEdge-MCP 工具手册（119 工具全量 API 参考）
 
 > **本文件由脚本从 MCP server `tools/list` 的真实 schema 自动生成**（2026-12-11，
-> SolidEdge-MCP @ cow 仓库，fastmcp 4.2.8，天工 CAD 2025 环境快照）。
+> SolidEdge-MCP @ cow 仓库，fastmcp 4.2.8，Solid Edge 2025 环境快照）。
 > 描述与参数逐字来自工具定义，**不含任何人工臆写**。
 > **2026-12-16 更新**：仓库 master 回退为上游 SE 2026 原路径（119 工具），并已在
 > 真机 Siemens Solid Edge 2026（226.00.11.04）逐项验证；下文
